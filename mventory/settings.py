@@ -25,7 +25,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.getenv('MVENTORY_SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.getenv('MVENTORY_DEBUG') or False
+DEBUG = os.getenv('MVENTORY_DEBUG', 'False').strip().lower() in ('true', '1', 'yes', 'on')
 
 ALLOWED_HOSTS = [os.getenv('MVENTORY_HOSTNAME')]
 
